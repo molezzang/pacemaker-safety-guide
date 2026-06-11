@@ -3,145 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
 <title>인공심박동기·제세동기 생활 안전 검색 | 튼튼혈관연구소</title>
-<meta name="description" content="인공심박동기(Pacemaker)·삽입형 제세동기(ICD) 환자가 일상에서 조심해야 할 140여 가지 제품·환경을 검색하세요. Medtronic·Boston Scientific·Abbott·AHA·FDA 공식 자료 기반.">
+<meta name="description" content="인공심박동기(Pacemaker)·삽입형 제세동기(ICD) 환자가 일상에서 조심해야 할 158가지 제품·환경을 검색하세요. Medtronic·Boston Scientific·Abbott·AHA·FDA 공식 자료 기반.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <style>
   :root{
-    --red:#CE3545; --red-soft:#FBEAEC;
-    --ink:#1A1A1A; --ink-soft:#5A5A5A;
-    --paper:#FFFFFF; --paper-warm:#FAF7F5; --line:#E8E2DD;
-    --green:#2E7D32;  --green-soft:#EAF4EA;
-    --amber:#B25E00;  --amber-soft:#FDF1E3;
-    --orange:#C2410C; --orange-soft:#FCEEE6;
-    --deep:#9A1B00;   --deep-soft:#F9E6DF;
-    --blue:#1255A0;   --blue-soft:#E9F1FA;
+    --paper:#FFFFFF;
+    --panel:#FBF9F8;
+    --line:#EDE7E3;
+    --line-red:rgba(206,53,69,.25);
+    --ink:#1D1A18;
+    --muted:#7A7068;
+    --red:#CE3545;            /* 로고 레드 */
+    --red-bright:#E2606C;
+    --red-deep:#A8222F;
+    --red-tint:#FCEEF0;
+    --avoid:#CE3545;   --avoid-bg:#FCEEF0;
+    --d60:#B5491C;     --d60-bg:#FAEFE8;
+    --d30:#C26A0A;     --d30-bg:#FBF2E4;
+    --d15:#A3820A;     --d15-bg:#FAF5E2;
+    --safe:#2E7D4F;    --safe-bg:#ECF5EE;
+    --consult:#2D5FA8; --consult-bg:#ECF1FA;
     --radius:16px;
+    --shadow:0 1px 2px rgba(29,26,24,.03), 0 8px 22px rgba(29,26,24,.05);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;max-width:100%;overflow-x:hidden}
   body{
-    font-family:'MaruBuri','MaruBuri-Regular','Noto Serif KR',serif;
+    font-family:'Noto Sans KR',sans-serif;
     background:var(--paper);color:var(--ink);
-    font-size:17px;line-height:1.65;word-break:keep-all;
-    padding-bottom:110px;
+    font-size:17px;line-height:1.7;word-break:keep-all;
+    padding-bottom:112px;
+  }
+  /* 은은한 별가루 + 그리드 (화이트 버전) */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 16%, rgba(206,53,69,.28) 50%, transparent 51%),
+      radial-gradient(1px 1px at 80% 8%, rgba(206,53,69,.22) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 90% 36%, rgba(206,53,69,.15) 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 55%, rgba(206,53,69,.13) 50%, transparent 51%),
+      radial-gradient(1px 1px at 65% 75%, rgba(206,53,69,.12) 50%, transparent 51%),
+      linear-gradient(rgba(29,26,24,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,26,24,.022) 1px, transparent 1px),
+      radial-gradient(ellipse 130% 55% at 50% -5%, #FDF7F7 0%, var(--paper) 65%);
+    background-size:auto,auto,auto,auto,auto,56px 56px,56px 56px,auto;
   }
   .wrap{max-width:560px;margin:0 auto;padding:0 18px}
 
-  header{padding:26px 0 6px;text-align:center}
-  .logo-heart{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;
-    background:var(--paper-warm);border:1.5px solid var(--line);
-    display:flex;align-items:center;justify-content:center}
-  .logo-heart svg{width:30px;height:30px}
-  h1{font-size:25px;font-weight:800;letter-spacing:-0.5px;line-height:1.35}
-  h1 .accent{color:var(--red)}
-  .subtitle{font-size:14.5px;color:var(--ink-soft);margin-top:6px}
-  .subtitle b{color:var(--ink)}
-  .ecg{display:block;width:100%;height:34px;margin:10px 0 4px}
-  .ecg path{stroke:var(--red);stroke-width:2;fill:none;opacity:.85}
+  /* ───────── 헤더 ───────── */
+  header{padding:calc(36px + env(safe-area-inset-top)) 0 6px;text-align:center}
+  .eyebrow{
+    font-size:11.5px;font-weight:700;letter-spacing:.3em;
+    color:var(--red);text-transform:uppercase;margin-bottom:16px;
+  }
+  .logo-heart{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--line-red);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 24px rgba(206,53,69,.12)}
+  .logo-heart svg{width:32px;height:32px}
+  h1{font-size:27px;font-weight:900;letter-spacing:-0.5px;line-height:1.42;color:var(--ink)}
+  h1 .accent{
+    font-family:'MaruBuri','Noto Serif KR',serif;font-weight:700;
+    background:linear-gradient(180deg,var(--red-bright) 15%,var(--red-deep) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{font-size:14.5px;color:var(--muted);margin-top:10px}
+  .subtitle b{color:var(--red);font-weight:700}
 
-  .searchbox{position:relative;margin-top:8px}
-  .searchbox input{width:100%;padding:17px 52px 17px 20px;
-    font-family:inherit;font-size:18px;color:var(--ink);
-    border:2px solid var(--ink);border-radius:999px;background:var(--paper);outline:none}
-  .searchbox input:focus{border-color:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
-  .searchbox input::placeholder{color:#A9A29C;font-size:16px}
-  .searchbox .icon{position:absolute;right:18px;top:50%;transform:translateY(-50%);
-    width:24px;height:24px;color:var(--ink-soft);pointer-events:none}
-  .hint{font-size:13.5px;color:var(--ink-soft);text-align:center;margin-top:9px}
+  .ecg{display:block;width:100%;height:34px;margin:14px 0 6px}
+  .ecg path{stroke:var(--red);stroke-width:1.8;fill:none;opacity:.7}
 
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 18px 4px;
+  /* 메타 스트립 */
+  .meta-strip{
+    display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:6px 0 20px;
+  }
+  .meta-strip div{flex:1;padding:11px 4px;text-align:center}
+  .meta-strip div+div{border-left:1px solid var(--line)}
+  .meta-strip span{display:block;font-size:10px;letter-spacing:.22em;color:var(--red);font-weight:700;margin-bottom:2px}
+  .meta-strip b{font-size:13.5px;color:var(--ink);font-weight:700;white-space:nowrap}
+
+  /* ───────── 검색 ───────── */
+  .searchbox{position:relative}
+  .searchbox input{
+    width:100%;padding:17px 64px 17px 20px;
+    font-family:inherit;font-size:17.5px;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:14px;
+    background:var(--paper);outline:none;box-shadow:var(--shadow);
+  }
+  .searchbox input:focus{border-color:var(--red);box-shadow:0 0 0 4px var(--red-tint)}
+  .searchbox input::placeholder{color:#B8AEA6;font-size:15.5px}
+  .sbtn{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border:none;border-radius:10px;cursor:pointer;
+    background:linear-gradient(135deg,var(--red-bright),var(--red-deep));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 12px rgba(206,53,69,.3);
+  }
+  .sbtn:active{transform:translateY(-50%) scale(.95)}
+  .sbtn svg{width:21px;height:21px;color:#fff}
+  .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* 카테고리 칩 */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:18px 18px 4px;
     max-width:560px;margin:0 auto;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;
-    border:1.5px solid var(--line);background:var(--paper);
-    font-family:inherit;font-size:15px;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
-  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+    border:1px solid var(--line);background:var(--paper);
+    font-family:inherit;font-size:14.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .chip.on{
+    background:linear-gradient(135deg,var(--red-bright),var(--red-deep));
+    border-color:transparent;color:#fff;font-weight:700;
+  }
 
-  .legend{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:14px 0 4px}
-  .lg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft)}
-  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  /* ───────── 범례 ───────── */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;padding:14px 0 4px}
+  .lg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 
+  /* ───────── 결과 카드 ───────── */
   #results{margin-top:14px;display:flex;flex-direction:column;gap:14px}
-  .count{font-size:14px;color:var(--ink-soft);padding:2px 4px}
-  .card{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--paper);overflow:hidden}
+  .count{font-size:13.5px;color:var(--muted);padding:2px 4px}
+  .count b{color:var(--red)}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--paper);overflow:hidden;box-shadow:var(--shadow);
+  }
   .card-top{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 0}
-  .badge{flex:0 0 auto;font-size:13.5px;font-weight:800;letter-spacing:-0.2px;
+  .badge{flex:0 0 auto;font-size:13px;font-weight:700;letter-spacing:-0.2px;
     padding:7px 13px;border-radius:999px;margin-top:2px;white-space:nowrap}
-  .b-avoid{background:var(--red);color:#fff}
-  .b-d60{background:var(--deep-soft);color:var(--deep);border:1.5px solid var(--deep)}
-  .b-d30{background:var(--orange-soft);color:var(--orange);border:1.5px solid var(--orange)}
-  .b-d15{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
-  .b-safe{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
-  .b-consult{background:var(--blue-soft);color:var(--blue);border:1.5px solid var(--blue)}
-  .card h3{font-size:19.5px;font-weight:800;line-height:1.4;letter-spacing:-0.3px}
-  .cat-tag{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .b-avoid{background:var(--avoid);color:#fff}
+  .b-d60{background:var(--d60-bg);color:var(--d60);border:1px solid currentColor}
+  .b-d30{background:var(--d30-bg);color:var(--d30);border:1px solid currentColor}
+  .b-d15{background:var(--d15-bg);color:var(--d15);border:1px solid currentColor}
+  .b-safe{background:var(--safe-bg);color:var(--safe);border:1px solid currentColor}
+  .b-consult{background:var(--consult-bg);color:var(--consult);border:1px solid currentColor}
+  .card h3{font-size:19.5px;font-weight:700;line-height:1.4;letter-spacing:-0.4px;color:var(--ink)}
+  .cat-tag{font-size:12.5px;color:var(--muted);margin-top:2px}
 
-  .distance{margin:12px 18px 0;padding:11px 14px;border-radius:12px;
-    background:var(--paper-warm);font-size:15.5px;line-height:1.55;
-    display:flex;gap:9px;align-items:flex-start}
-  .distance .ruler{flex:0 0 auto;width:21px;height:21px;margin-top:2px}
-  .distance b{font-weight:800}
-  .d-avoid{background:var(--red-soft)} .d-d60{background:var(--deep-soft)}
-  .d-d30{background:var(--orange-soft)} .d-d15{background:var(--amber-soft)}
-  .d-safe{background:var(--green-soft)} .d-consult{background:var(--blue-soft)}
+  .distance{margin:13px 18px 0;padding:12px 14px;border-radius:12px;
+    font-size:15px;line-height:1.6;display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+  .distance .ruler{flex:0 0 auto;width:20px;height:20px;margin-top:2px;opacity:.85}
+  .distance b{font-weight:700}
+  .d-avoid{background:var(--avoid-bg)} .d-avoid b{color:var(--avoid)}
+  .d-d60{background:var(--d60-bg)} .d-d60 b{color:var(--d60)}
+  .d-d30{background:var(--d30-bg)} .d-d30 b{color:var(--d30)}
+  .d-d15{background:var(--d15-bg)} .d-d15 b{color:var(--d15)}
+  .d-safe{background:var(--safe-bg)} .d-safe b{color:var(--safe)}
+  .d-consult{background:var(--consult-bg)} .d-consult b{color:var(--consult)}
 
-  .reason{padding:13px 18px 0;font-size:16px;line-height:1.7}
+  .reason{padding:13px 18px 0;font-size:15.5px;line-height:1.8;color:#403A35}
   .reason b{color:var(--red)}
-  .brandnote{margin:13px 18px 0;padding:12px 14px;border-radius:12px;
-    border:1.5px dashed var(--line);font-size:14.5px;line-height:1.65;background:#FFFDF9}
-  .brandnote .bn-title{display:inline-flex;align-items:center;gap:5px;font-weight:800;
-    font-size:14px;color:var(--red);margin-bottom:4px}
-  .source{padding:12px 18px 17px;font-size:12.5px;color:var(--ink-soft)}
-  .source span{display:inline-block;background:var(--paper-warm);border:1px solid var(--line);
-    border-radius:6px;padding:2px 8px;margin:2px 3px 0 0}
 
-  .empty{text-align:center;padding:34px 14px;border:1.5px dashed var(--line);
-    border-radius:var(--radius);background:var(--paper-warm)}
-  .empty h3{font-size:18px;font-weight:800;margin-bottom:8px}
-  .empty p{font-size:15px;color:var(--ink-soft);line-height:1.7}
-  .empty a{color:var(--red);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .brandnote{margin:13px 18px 0;padding:13px 14px;border-radius:12px;
+    border:1px dashed var(--line-red);font-size:14px;line-height:1.7;
+    background:#FFFAFA;color:#4A433D}
+  .brandnote .bn-title{display:inline-flex;align-items:center;gap:5px;font-weight:700;
+    font-size:13.5px;color:var(--red);margin-bottom:4px}
+  .brandnote b{color:var(--ink)}
+  .source{padding:13px 18px 17px;font-size:12px;color:var(--muted)}
+  .source span{display:inline-block;background:var(--panel);
+    border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:2px 3px 0 0}
 
-  .popular{margin-top:18px}
-  .popular h2,.section-title{font-size:16px;font-weight:800;color:var(--ink);
-    display:flex;align-items:center;gap:8px;margin-bottom:10px}
-  .section-title::before{content:"";width:4px;height:18px;background:var(--red);border-radius:2px}
+  .empty{text-align:center;padding:36px 16px;border:1.5px dashed var(--line-red);
+    border-radius:var(--radius);background:var(--panel)}
+  .empty h3{font-size:17.5px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+  .empty p{font-size:14.5px;color:var(--muted);line-height:1.75}
+  .empty a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+  .popular{margin-top:20px}
+  .section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.28em;
+    color:var(--red);text-transform:uppercase;margin-bottom:6px}
+  .popular h2{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:12px;letter-spacing:-0.3px}
   .pop-grid{display:flex;flex-wrap:wrap;gap:8px}
-  .pop{padding:10px 15px;border-radius:12px;border:1.5px solid var(--line);
-    background:var(--paper);font-family:inherit;font-size:15.5px;color:var(--ink);cursor:pointer}
-  .pop:active{background:var(--paper-warm)}
-  .db-count{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:14px}
+  .pop{padding:10px 15px;border-radius:11px;border:1px solid var(--line);
+    background:var(--paper);font-family:inherit;font-size:15px;color:var(--ink);cursor:pointer;
+    box-shadow:var(--shadow)}
+  .pop:active{background:var(--red-tint);border-color:var(--red);color:var(--red)}
+  .db-count{text-align:center;font-size:12.5px;color:var(--muted);margin-top:16px}
   .db-count b{color:var(--red)}
 
-  .infocard{margin-top:26px;padding:20px 18px;border-radius:var(--radius);
-    border:1.5px solid var(--line);background:var(--paper-warm);font-size:15px;line-height:1.75}
-  .infocard h2{font-size:17px;font-weight:800;margin-bottom:10px;color:var(--ink)}
+  /* ───────── 정보/면책 ───────── */
+  .infocard{margin-top:30px;padding:22px 19px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);
+    font-size:14.5px;line-height:1.8}
+  .infocard h2{font-size:16.5px;font-weight:900;margin-bottom:10px;color:var(--ink)}
   .infocard h2 span{color:var(--red)}
-  .infocard p+p{margin-top:9px}
+  .infocard p+p{margin-top:10px}
+  .infocard p{color:#4A433D}
   .infocard b{color:var(--red)}
 
-  .notice{margin-top:18px;padding:18px;border-radius:var(--radius);
-    background:var(--paper-warm);border:1.5px solid var(--line);
-    font-size:14px;color:var(--ink-soft);line-height:1.75}
+  .notice{margin-top:16px;padding:19px;border-radius:var(--radius);
+    background:var(--panel);border:1px solid var(--line);
+    font-size:13.5px;color:var(--muted);line-height:1.8}
   .notice b{color:var(--ink)}
 
-  .cafe-card{margin-top:22px;padding:24px 20px;border-radius:var(--radius);
-    background:var(--ink);color:#fff;text-align:center}
-  .cafe-card .heart{font-size:26px}
-  .cafe-card h2{font-size:19.5px;font-weight:800;line-height:1.5;margin:8px 0 6px;color:#fff}
-  .cafe-card p{font-size:14.5px;color:#D8D2CC;line-height:1.7}
-  .cafe-btn{display:inline-block;margin-top:16px;padding:15px 28px;border-radius:12px;
-    background:var(--red);color:#fff;font-weight:800;font-size:16.5px;
-    text-decoration:none;letter-spacing:-0.3px}
-  footer{text-align:center;font-size:12.5px;color:var(--ink-soft);padding:26px 18px 14px;line-height:1.8}
+  /* ───────── 카페 CTA (딥레드 카드) ───────── */
+  .cafe-card{margin-top:26px;padding:34px 22px;border-radius:20px;text-align:center;
+    background:linear-gradient(160deg,#B92B3B 0%,#8E1B29 100%);color:#fff;
+    box-shadow:0 14px 36px rgba(168,34,47,.25)}
+  .cafe-card .cc-eyebrow{font-size:11px;font-weight:700;letter-spacing:.3em;color:#F4B9C0;margin-bottom:14px;text-transform:uppercase}
+  .cafe-card h2{font-size:21px;font-weight:900;line-height:1.55;margin-bottom:10px;color:#fff}
+  .cafe-card h2 .accent{
+    font-family:'MaruBuri','Noto Serif KR',serif;font-weight:700;color:#FFD9DD}
+  .cafe-card p{font-size:14px;color:#F2CFD3;line-height:1.85}
+  .cafe-btn{display:inline-block;margin-top:20px;padding:16px 30px;border-radius:999px;
+    background:#fff;color:var(--red-deep);
+    font-weight:900;font-size:16px;text-decoration:none;letter-spacing:-0.3px;
+    box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  footer{text-align:center;font-size:12px;color:#A89D94;padding:30px 18px 14px;line-height:1.9}
 
+  /* ───────── 하단 고정 CTA ───────── */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;
-    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-    border-top:1.5px solid var(--line);
+    background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
     padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
   .sticky-inner{max-width:560px;margin:0 auto;display:flex;align-items:center}
-  .sticky-btn{flex:1;text-align:center;padding:15px 18px;border-radius:12px;background:var(--red);
-    color:#fff;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;letter-spacing:-0.3px}
+  .sticky-btn{flex:1;text-align:center;padding:15px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--red-bright),var(--red-deep));color:#fff;
+    font-weight:900;font-size:15.5px;text-decoration:none;white-space:nowrap;letter-spacing:-0.3px;
+    box-shadow:0 4px 16px rgba(206,53,69,.3)}
+  .sticky-btn:active{filter:brightness(.93)}
   @media (prefers-reduced-motion:no-preference){
     .card{animation:rise .25s ease both}
     @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -151,23 +238,31 @@
 <body>
 
 <header class="wrap">
+  <p class="eyebrow">— Pacemaker · ICD Safety Guide</p>
   <div class="logo-heart" aria-hidden="true">
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
       <path d="M16 28C16 28 3 19.5 3 10.8 3 6.5 6.4 3.4 10.3 3.4c2.3 0 4.4 1.1 5.7 2.9 1.3-1.8 3.4-2.9 5.7-2.9 3.9 0 7.3 3.1 7.3 7.4C29 19.5 16 28 16 28Z" fill="#CE3545"/>
       <path d="M6 15h5l2-4 3 8 2.5-5H26" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
-  <h1>인공심박동기·제세동기 환자<br><span class="accent">생활 속 전자제품</span> 안전 검색</h1>
+  <h1>인공심박동기·제세동기 환자를 위한<br>생활 속 전자제품 <span class="accent">안전 검색.</span></h1>
   <p class="subtitle">궁금한 제품을 검색하면 <b>사용 가능 여부와 이유</b>를 바로 알려드려요</p>
   <svg class="ecg" viewBox="0 0 560 34" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 20 H170 l10 0 6-11 8 20 9-26 8 24 5-7 h12 H560" />
   </svg>
+  <div class="meta-strip">
+    <div><span>Items</span><b><span id="dbTotal"></span>개 항목</b></div>
+    <div><span>Source</span><b>제조사 공식 자료</b></div>
+    <div><span>By</span><b>튼튼혈관연구소</b></div>
+  </div>
   <div class="searchbox">
     <input id="q" type="search" inputmode="search" autocomplete="off"
       placeholder="예) 인덕션, 안마의자, 전기장판, 용접…" aria-label="제품 검색">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
-    </svg>
+    <button id="searchBtn" class="sbtn" type="button" aria-label="검색">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+      </svg>
+    </button>
   </div>
   <p class="hint">제품 이름을 한 글자만 입력해도 관련 결과가 나와요</p>
 </header>
@@ -187,16 +282,17 @@
 
 <main class="wrap">
   <div class="legend" aria-hidden="true">
-    <span class="lg"><span class="dot" style="background:var(--red)"></span>피하세요</span>
-    <span class="lg"><span class="dot" style="background:var(--deep)"></span>60cm 이상</span>
-    <span class="lg"><span class="dot" style="background:var(--orange)"></span>30cm 이상</span>
-    <span class="lg"><span class="dot" style="background:var(--amber)"></span>15cm 이상</span>
-    <span class="lg"><span class="dot" style="background:var(--green)"></span>안심 사용</span>
-    <span class="lg"><span class="dot" style="background:var(--blue)"></span>병원 상담</span>
+    <span class="lg"><span class="dot" style="background:var(--avoid)"></span>피하세요</span>
+    <span class="lg"><span class="dot" style="background:var(--d60)"></span>60cm 이상</span>
+    <span class="lg"><span class="dot" style="background:var(--d30)"></span>30cm 이상</span>
+    <span class="lg"><span class="dot" style="background:var(--d15)"></span>15cm 이상</span>
+    <span class="lg"><span class="dot" style="background:var(--safe)"></span>안심 사용</span>
+    <span class="lg"><span class="dot" style="background:var(--consult)"></span>병원 상담</span>
   </div>
 
   <div class="popular" id="popularBox">
-    <h2 class="section-title">환자분들이 가장 많이 찾는 제품</h2>
+    <p class="section-eyebrow">— Most Searched</p>
+    <h2>환자분들이 가장 많이 찾는 제품</h2>
     <div class="pop-grid">
       <button class="pop">인덕션</button>
       <button class="pop">스마트폰</button>
@@ -211,7 +307,7 @@
       <button class="pop">고데기</button>
       <button class="pop">찜질방</button>
     </div>
-    <p class="db-count">현재 <b id="dbTotal"></b>개 항목 등록 · 제조사 공식 자료 기준</p>
+    <p class="db-count">현재 <b id="dbTotal2"></b>개 항목 등록 · 제조사 공식 자료 기준</p>
   </div>
 
   <div id="results" aria-live="polite"></div>
@@ -227,8 +323,8 @@
   </div>
 
   <div class="cafe-card">
-    <div class="heart" aria-hidden="true">❤️</div>
-    <h2>의사한테 못 물어본 심장 궁금증,<br>여기서 무료로 해결하세요</h2>
+    <p class="cc-eyebrow">— Community Invitation</p>
+    <h2>의사한테 못 물어본 심장 궁금증,<br><span class="accent">여기서 무료로</span> 해결하세요.</h2>
     <p>17년차 심뇌혈관조영실 방사선사가 운영하는<br>심장혈관·부정맥 환자 커뮤니티입니다.<br>인공심박동기·제세동기 환자분들의 실제 경험담과 정보가 모여 있어요.</p>
     <a class="cafe-btn" href="https://litt.ly/tt_vessel_lab?utm_source=threads&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener">튼튼혈관연구소 바로가기 👉</a>
   </div>
@@ -432,6 +528,7 @@ const $res=document.getElementById('results');
 const $pop=document.getElementById('popularBox');
 let curCat='all';
 document.getElementById('dbTotal').textContent=DB.length;
+document.getElementById('dbTotal2').textContent=DB.length;
 
 const norm=s=>s.replace(/\s+/g,'').toLowerCase();
 function statusMeta(s){return{
@@ -483,6 +580,9 @@ function search(){
   render(list,$q.value.trim());
 }
 $q.addEventListener('input',search);
+$q.addEventListener('keydown',e=>{if(e.key==='Enter'){search();$q.blur();}});
+document.getElementById('searchBtn').addEventListener('click',()=>{search();$q.blur();
+  if($q.value.trim())document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('chips').addEventListener('click',e=>{
   const btn=e.target.closest('.chip');if(!btn)return;
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
